@@ -1,0 +1,25 @@
+{
+  "pointStep": 10000,
+  "pointsPerStep": 2000,
+  "voucherDays": 30,
+  "valuePerPc": 0.25,
+  "rewards": [
+    { "id": "r1", "name": "Descuento de $2.000", "description": "$2.000 de descuento en tu próxima compra. Compra mínima de $10.000.", "cost": 8000, "value": 2000, "minPurchase": 10000 },
+    { "id": "r2", "name": "Producto seleccionado", "description": "Elegí tus productos del listado por hasta $5.000.", "cost": 20000, "value": 5000, "minPurchase": 0, "pick": true },
+    { "id": "r3", "name": "Combo especial", "description": "Elegí tus productos del listado por hasta $10.000.", "cost": 40000, "value": 10000, "minPurchase": 0, "pick": true }
+  ],
+  "products": [
+    { "id": "p1", "name": "Ravioles de ricota y nuez (500 g)", "price": 4800 },
+    { "id": "p2", "name": "Ravioles de verdura y pollo (500 g)", "price": 4500 },
+    { "id": "p3", "name": "Sorrentinos de jamón y queso (500 g)", "price": 5000 },
+    { "id": "p4", "name": "Capeletis (500 g)", "price": 4600 },
+    { "id": "p5", "name": "Ñoquis de papa (500 g)", "price": 3600 },
+    { "id": "p6", "name": "Tallarines caseros (500 g)", "price": 3200 },
+    { "id": "p7", "name": "Canelones de verdura (6 u.)", "price": 5500 },
+    { "id": "p8", "name": "Lasaña boloñesa (porción)", "price": 4900 },
+    { "id": "p9", "name": "Salsa boloñesa (400 ml)", "price": 2800 },
+    { "id": "p10", "name": "Salsa fileto (400 ml)", "price": 1900 },
+    { "id": "p11", "name": "Salsa cuatro quesos (400 ml)", "price": 3100 },
+    { "id": "p12", "name": "Queso rallado (100 g)", "price": 1500 }
+  ]
+}

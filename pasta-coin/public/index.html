@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#30251d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pasta Coin">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>Pasta Coin - Programa de beneficios</title>
+<style>
+:root{--brown:#30251d;--gold:#a87935;--cream:#f4f0e8;--ink:#30271f;--muted:#6b655e;--green:#287849;--red:#a33e32}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--brown);color:#f4d58e;text-align:center;padding:calc(22px + env(safe-area-inset-top)) 15px 22px}
+header .eyebrow{font-size:11px;letter-spacing:3px}
+header h1{margin:8px 0 4px;font-size:28px}
+header p{margin:0;color:#eee0c8;font-size:13px}
+main{max-width:760px;margin:20px auto;padding:0 14px 35px}
+.card{background:#fff;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 4px 16px #3827190c}
+h2{font-size:18px;margin:0 0 13px}
+h3{font-size:16px;margin:0 0 7px}
+/* 16px evita el zoom automático de iPhone al tocar un campo */
+input,select{width:100%;padding:12px;border:1px solid #d8d1c8;border-radius:8px;margin:6px 0 12px;font-size:16px;background:#fff;color:var(--ink)}
+label{font-size:13px;font-weight:bold}
+button{border:0;border-radius:8px;padding:12px 14px;background:var(--gold);color:#fff;font-weight:bold;font-size:15px;cursor:pointer;min-height:44px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#51463b}
+button.link{background:none;color:#85796c;font-weight:normal;font-size:12px;text-decoration:underline;min-height:0;padding:6px}
+.wallet{background:linear-gradient(135deg,#493321,#211a15);color:#f8df9e;text-align:center;padding:24px}
+.wallet small{letter-spacing:2px;color:#e8d5b0}
+.coin{font-size:38px;margin:10px}
+.balance{font-size:48px;font-weight:bold}
+.wallet p{font-size:13px;color:#e8d5b0;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:#f8f0df;border-radius:10px;padding:13px;text-align:center;font-size:13px}
+.stat strong{display:block;font-size:23px;color:#80531e;margin-top:5px}
+.reward{border:1px solid #eee3d2;border-radius:11px;padding:14px;margin:10px 0}
+.reward .cost{font-weight:bold;color:#956526;margin:9px 0}
+.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.notice{background:#f8f0df;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.movement{padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+.plus{color:var(--green);font-weight:bold}
+.minus{color:var(--red);font-weight:bold}
+.voucher{border:2px dashed var(--gold);border-radius:11px;padding:12px;margin:10px 0;background:#fffaf0}
+.voucher .code{font-family:monospace;font-size:24px;letter-spacing:3px;font-weight:bold;color:#80531e;word-break:break-all}
+.tag{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:bold;white-space:nowrap}
+.tag.pending{background:#f8e7bd;color:#80531e}
+.tag.expired{background:#f3d9d5;color:var(--red)}
+.prod{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.prod .pname{flex:1;font-size:14px}
+.prod .pprice{font-size:12px;color:var(--muted)}
+.prod.off .pname{opacity:.45}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:40px;height:40px;padding:0;font-size:18px;border-radius:50%}
+.qty span{min-width:18px;text-align:center;font-weight:bold}
+.budget{position:sticky;top:0;background:#f8f0df;border-radius:9px;padding:10px 12px;font-size:13px;margin-bottom:8px}
+.items{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
+.items li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.msg{padding:10px 12px;border-radius:9px;font-size:14px;margin:0 0 14px}
+.msg.ok{background:#d9eddf;color:var(--green)}
+.msg.err{background:#f3d9d5;color:var(--red)}
+.hidden{display:none !important}
+#dialog{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+footer{text-align:center;color:#85796c;font-size:12px;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.balance{font-size:43px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">PROGRAMA DE BENEFICIOS</div>
+  <h1>🪙 PASTA COIN</h1>
+  <p>Comprá, acumulá y disfrutá.</p>
+</header>
+
+<main>
+  <div id="msg" class="msg hidden" role="status"></div>
+  <div id="loading" class="card muted">Cargando…</div>
+
+  <section id="clientLogin" class="hidden">
+    <div class="card">
+      <h2>Ingresá a tu billetera</h2>
+      <form id="loginForm" autocomplete="on">
+        <label for="loginPhone">Tu teléfono</label>
+        <input id="loginPhone" name="username" type="tel" inputmode="numeric" autocomplete="username" placeholder="Ej. 1155551234" required>
+        <label for="loginPass">Tu clave</label>
+        <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit" style="width:100%">Ingresar</button>
+      </form>
+      <p class="muted">¿Olvidaste tu clave? Pedila en el local y te la restablecen.</p>
+    </div>
+    <div class="card">
+      <h2>¿Primera vez? Registrate</h2>
+      <form id="regForm" autocomplete="on">
+        <label for="regName">Nombre</label>
+        <input id="regName" type="text" autocomplete="name" placeholder="Tu nombre" required>
+        <label for="regPhone">Teléfono</label>
+        <input id="regPhone" type="tel" inputmode="numeric" autocomplete="username" placeholder="Ej. 1155551234" required>
+        <label for="regPass">Elegí una clave (mínimo 6 caracteres)</label>
+        <input id="regPass" type="password" autocomplete="new-password" minlength="6" required>
+        <button type="submit" style="width:100%">Crear mi billetera</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="clientView" class="hidden">
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="muted">CUENTA</div>
+          <h2 id="clientName" style="margin:0"></h2>
+          <div class="muted" id="clientPhone"></div>
+        </div>
+        <button class="secondary" data-action="logout">Salir</button>
+      </div>
+    </div>
+    <div class="card wallet">
+      <small>MI SALDO DISPONIBLE</small>
+      <div class="coin">🪙</div>
+      <div class="balance" id="clientBalance">0</div>
+      <strong>PASTA COINS</strong>
+      <p>Usá tus monedas para conseguir recompensas.</p>
+      <button class="secondary" data-action="refresh" style="margin-top:14px;min-height:36px;padding:8px 14px;font-size:13px">↻ Actualizar saldo</button>
+    </div>
+    <div class="card">
+      <h2>🎟️ Mis cupones</h2>
+      <p class="muted">Mostrá el código en el local para retirar tu recompensa. Cuando el local te la entrega, el cupón desaparece de acá.</p>
+      <div id="clientVouchers"></div>
+    </div>
+    <div class="card">
+      <h2>🎁 Catálogo de recompensas</h2>
+      <p class="muted">Elegí un beneficio y canjealo con tus PC.</p>
+      <div id="rewards"></div>
+      <div class="notice">Al confirmar, las monedas se descuentan y se genera un código de canje.</div>
+    </div>
+    <div class="card">
+      <h2>¿Cómo acumulo?</h2>
+      <div class="notice" id="howTo"></div>
+    </div>
+    <div class="card">
+      <h2>Mi actividad</h2>
+      <div id="clientHistory"></div>
+    </div>
+  </section>
+
+  <section id="adminLock" class="hidden">
+    <div class="card">
+      <h2>Acceso del local</h2>
+      <form id="adminForm">
+        <label for="adminPass">Clave de administrador</label>
+        <input id="adminPass" type="password" autocomplete="current-password" required>
+        <button type="submit" style="width:100%">Entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="adminView" class="hidden">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0">Panel de administración</h2>
+        <button class="secondary" data-action="adminLogout">Salir</button>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div class="stat">Clientes<strong id="customerCount">0</strong></div>
+        <div class="stat">Canjes pendientes<strong id="pendingCount">0</strong></div>
+        <div class="stat">PC en circulación<strong id="coinsOut">0</strong></div>
+        <div class="stat">Costo potencial (valor de venta)<strong id="liability">$0</strong></div>
+        <div class="stat">Cupones canjeados<strong id="deliveredCount">0</strong></div>
+        <div class="stat">Valor entregado<strong id="deliveredValue">$0</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Registrar compra</h2>
+      <label for="adminCustomer">Cliente</label>
+      <select id="adminCustomer"></select>
+      <label for="purchaseAmount">Importe pagado ($)</label>
+      <input id="purchaseAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej. 20000">
+      <p class="muted" id="purchaseHelp"></p>
+      <button id="purchaseBtn" data-action="purchase" style="width:100%">Acreditar Pasta Coins</button>
+    </div>
+    <div class="card">
+      <h2>Validar código de canje</h2>
+      <label for="voucherCode">Código</label>
+      <input id="voucherCode" type="text" placeholder="PC-XXXXXX" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase">
+      <button data-action="lookup" style="width:100%">Ver canje</button>
+      <div id="pendingList" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>Cupones canjeados (entregados)</h2>
+      <p class="muted" id="deliveredSummary"></p>
+      <div id="deliveredList"></div>
+    </div>
+    <div class="card">
+      <h2>Historial del cliente seleccionado</h2>
+      <div id="adminHistory"></div>
+    </div>
+    <div class="card">
+      <h2>Restablecer clave de un cliente</h2>
+      <p class="muted">Se aplica al cliente elegido en "Registrar compra". Se cierran sus sesiones abiertas.</p>
+      <label for="custNewPass">Nueva clave (mínimo 6 caracteres)</label>
+      <input id="custNewPass" type="text" autocomplete="off">
+      <button class="secondary" data-action="resetCustPass" style="width:100%">Restablecer clave</button>
+    </div>
+    <div class="card">
+      <h2>Cambiar clave de administrador</h2>
+      <label for="newAdminPass">Nueva clave (mínimo 8 caracteres)</label>
+      <input id="newAdminPass" type="password" autocomplete="new-password">
+      <button class="secondary" data-action="changeAdminPass" style="width:100%">Guardar clave</button>
+    </div>
+  </section>
+</main>
+
+<div id="dialog" class="hidden" role="dialog" aria-modal="true">
+  <div class="card" style="max-width:440px;width:100%;margin:0">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody" style="font-size:15px;line-height:1.5;margin-bottom:16px;max-height:58vh;overflow-y:auto"></div>
+    <div class="row">
+      <button id="dlgNo" class="secondary" data-action="dlgNo" style="flex:1"></button>
+      <button id="dlgYes" data-action="dlgYes" style="flex:1"></button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  PASTA COIN · Programa promocional de fidelización. Las monedas no son dinero ni pueden canjearse por efectivo.
+  <div><button class="link" id="adminToggle" data-action="toggleAdmin">Acceso del local</button></div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
